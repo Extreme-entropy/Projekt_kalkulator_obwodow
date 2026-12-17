@@ -1,0 +1,40 @@
+name: Release - Paczka wydania
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  wydanie-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Pobierz kod z repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Kompilacja wersji Release
+        run: cmake --build build --config Release
+
+      - name: Uruchomienie testow przed wydaniem
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Przygotowanie archiwum wydania
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path paczka/przyklady | Out-Null
+          Copy-Item build/Release/kalkulator_obwodow.exe paczka/
+          Copy-Item przyklady/obwod_podstawowy.txt paczka/przyklady/
+          Copy-Item README.md paczka/
+          Compress-Archive -Path paczka/* -DestinationPath "kalkulator-obwodow-${{ github.ref_name }}-windows-x64.zip" -Force
+
+      - name: Publikacja GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: kalkulator-obwodow-${{ github.ref_name }}-windows-x64.zip
