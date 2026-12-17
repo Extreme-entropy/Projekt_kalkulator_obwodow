@@ -1,0 +1,13 @@
+build/
+out/
+paczka/
+*.zip
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+.vscode/
+.idea/
+.vs/
+CMakeUserPresets.json
