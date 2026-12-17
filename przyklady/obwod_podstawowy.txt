@@ -1,0 +1,11 @@
+# Przykladowy obwod mieszany DC
+# R_zast = 100 + (200 || 200) = 200 Ohm, I_calk = 12 V / 200 Ohm = 0.06 A
+
+ZRODLO V1 12.0
+SZEREGOWO glowna {
+    REZYSTOR R1 100.0
+    ROWNOLEGLO galaz_1 {
+        REZYSTOR R2 200.0
+        REZYSTOR R3 200.0
+    }
+}
